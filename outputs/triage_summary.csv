@@ -1,0 +1,4 @@
+store_id,total_alerts,pending_alerts,confirmed_alerts,false_positives,avg_review_sec,sla_breaches
+S-101,4,0,2,2,136.2,1
+S-103,4,1,2,1,95.0,1
+S-102,4,2,1,1,93.8,1
