@@ -1,16 +1,17 @@
 # Camera Alert HITL Triage
 
-Analytics and workflow specification for human-in-the-loop (HITL) review of retail camera alerts, focused on reviewer queues, confidence thresholds, and false-positive tracking.
+End-to-end analytics pipeline for human-in-the-loop (HITL) review of retail camera alerts: input validation, SQLite audit logging, KPI/threshold SQL, summary export, and decision memo.
+
+## Architecture
+`data/sample_alerts.csv` -> `scripts/simulate_triage.py` -> SQLite (`outputs/triage.db`) + `outputs/triage_summary.csv` -> `sql/triage_kpis.sql` -> `docs/evaluation_report.md`
 
 ## Structure
-- `data/sample_alerts.csv` — sample alert events and reviewer outcomes
-- `sql/triage_kpis.sql` — SQL queries for false-positive rate, backlog, and confidence-bucket review
+- `data/sample_alerts.csv` — synthetic alert events, reviewer roles, outcomes, and review durations
+- `scripts/simulate_triage.py` — stdlib validator, SLA breach flagger (`> 180s`), and SQLite/CSV pipeline
+- `sql/triage_kpis.sql` — store/zone FPR, confidence buckets, and `0.65` threshold simulation
+- `outputs/triage_summary.csv` — exported store-level triage summary
+- `docs/evaluation_report.md` — product findings and rollout recommendation
 
-## Core Metrics
-- **False-Positive Rate (FPR)**: `false_positive / (confirmed + false_positive)`
-- **Queue Backlog**: count of `pending` alerts awaiting operator review
-- **Low-Confidence Review Share**: share of alerts below threshold (e.g. `< 0.65`) routed for manual check
-
-## Limitations & Next Steps
-- Uses synthetic sample rows rather than live VMS/camera streams or PII.
-- Next step: connect reviewer timestamps to measure SLA breach rates and tune per-zone thresholds.
+## How to Run
+```bash
+python scripts/simulate_triage.py
