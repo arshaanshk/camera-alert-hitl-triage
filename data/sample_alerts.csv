@@ -1,0 +1,7 @@
+alert_id,store_id,camera_zone,confidence,status,reviewer_role
+ALT-101,S-101,aisle_04,0.88,confirmed,lp_analyst
+ALT-102,S-101,exit_gate,0.46,false_positive,lp_analyst
+ALT-103,S-102,cosmetics,0.72,pending,shift_lead
+ALT-104,S-102,self_checkout,0.54,false_positive,lp_analyst
+ALT-105,S-103,stockroom_door,0.91,confirmed,store_ops
+ALT-106,S-103,aisle_02,0.39,pending,lp_analyst
